@@ -8,5 +8,5 @@ urlpatterns = [
     path('logout/', Logout.as_view(), name='logout'),
     path('veiculo/', include('veiculo.urls'), name = 'veiculo'),
     path('anuncio/', include('anuncio.urls'), name = 'anuncio'),
-    path('autenticacao-api/', LoginAPI.as_view(), name='autenticacao-api'),
+    path('api/autenticacao-api/', LoginAPI.as_view(), name='autenticacao-api'),
 ]

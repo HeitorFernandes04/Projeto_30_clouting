@@ -1,6 +1,6 @@
-from rest_framework.serializers import ModelSerializer
-from .models import Veiculo
 from rest_framework import serializers
+from .models import Veiculo
+
 
 class SerializadorVeiculo(serializers.ModelSerializer):
     """
@@ -11,14 +11,19 @@ class SerializadorVeiculo(serializers.ModelSerializer):
     nome_cor = serializers.SerializerMethodField()
     nome_combustivel = serializers.SerializerMethodField()
 
-
     class Meta:
         model = Veiculo
         exclude = []
+        read_only_fields = ['nome_marca', 'nome_cor', 'nome_combustivel']
+        extra_kwargs = {
+            'foto': {'required': False},
+        }
 
-    def get_nome_marca(self, intancia):
-        return intancia.get_marca_display()
-    def get_nome_cor(self, intancia):
-        return intancia.get_cor_display()
-    def get_nome_combustivel(self, intancia):
-        return intancia.get_combustivel_display()
+    def get_nome_marca(self, instancia):
+        return instancia.get_marca_display()
+
+    def get_nome_cor(self, instancia):
+        return instancia.get_cor_display()
+
+    def get_nome_combustivel(self, instancia):
+        return instancia.get_combustivel_display()

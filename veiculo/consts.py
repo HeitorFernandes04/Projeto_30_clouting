@@ -19,6 +19,8 @@ OPCOES_COR = (
     (5, 'Vermelho'),
     (6, 'Azul'),
     (7, 'Amarelo'),
+    (8, 'Marrom'),
+    (9, 'Verde'),
 )
 
 OPCOES_COMBUSTIVEL = (

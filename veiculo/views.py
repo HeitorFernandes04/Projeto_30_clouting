@@ -5,7 +5,7 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 from veiculo.models import Veiculo
 from veiculo.forms import FormularioVeiculo
 from django.contrib.auth.mixins import LoginRequiredMixin
-from rest_framework.generics import ListAPIView
+from rest_framework.generics import DestroyAPIView, ListAPIView, RetrieveUpdateAPIView
 from rest_framework.permissions import IsAuthenticated
 from veiculo.serializers import SerializadorVeiculo
 from rest_framework.authentication import TokenAuthentication  
@@ -74,3 +74,29 @@ class APIListarVeiculos(ListAPIView):
     def get_queryset(self):
         return Veiculo.objects.all()
 
+class APIFotoVeiculo(ListAPIView):
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, pk):
+        veiculo = get_object_or_404(Veiculo, pk=pk)
+        if not veiculo.foto:
+            raise Http404("Este veículo não tem foto.")
+        return FileResponse(veiculo.foto.open(), content_type='image/jpeg')
+    
+
+class APIEditarVeiculo(RetrieveUpdateAPIView):
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [IsAuthenticated]
+    serializer_class = SerializadorVeiculo
+
+    def get_queryset(self):
+        return Veiculo.objects.all()
+
+class APIExcluirVeiculo(DestroyAPIView):
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [IsAuthenticated]
+    serializer_class = SerializadorVeiculo
+
+    def get_queryset(self):
+        return Veiculo.objects.all()
